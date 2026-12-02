@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moh0f2z.github.io/mohamed-hafez-portfolio/sitemap.xml

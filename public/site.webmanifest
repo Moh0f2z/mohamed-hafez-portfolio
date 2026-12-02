@@ -1,0 +1,18 @@
+{
+  "name": "Mohamed Hafez — Cybersecurity Researcher",
+  "short_name": "Mohamed Hafez",
+  "description": "Web application security, vulnerability research, and practical security analysis.",
+  "start_url": "/mohamed-hafez-portfolio/",
+  "scope": "/mohamed-hafez-portfolio/",
+  "display": "standalone",
+  "background_color": "#080B10",
+  "theme_color": "#080B10",
+  "icons": [
+    {
+      "src": "/mohamed-hafez-portfolio/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
