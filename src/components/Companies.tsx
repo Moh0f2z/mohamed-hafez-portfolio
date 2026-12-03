@@ -8,17 +8,17 @@ export function Companies() {
   return (
     <Section
       id="programs"
-      index="08"
+      index="09"
       label="Programs"
       title="Companies & Programs"
-      lead="Organizations whose products and security programs I have researched, where vulnerabilities were identified and reported privately through coordinated disclosure."
+      lead="Organizations and programs whose products or services I have researched. Findings are reported privately; no employer or official affiliation is implied."
     >
       <Reveal>
         <div className="border border-line bg-panel/20">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/80 px-5 py-3.5">
-            <span className="mono-label text-ink/70">Researched organizations</span>
+            <span className="mono-label text-ink/70">Organizations &amp; programs</span>
             <span className="font-mono text-[0.54rem] uppercase tracking-[0.16em] text-muted/70">
-              {String(companies.length).padStart(2, "0")} programs
+              {String(companies.length).padStart(2, "0")} entries
             </span>
           </div>
 
@@ -27,8 +27,23 @@ export function Companies() {
               const content = (
                 <>
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-line bg-panel/70 text-ink/80 transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent">
-                    {company.key === "elastic" ? (
+                    {company.logo === "elastic" ? (
                       <ElasticIcon size={22} />
+                    ) : company.logo ? (
+                      <img
+                        src={`${import.meta.env.BASE_URL}images/brands/${company.logo}.svg`}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className={
+                          company.logo === "hertz"
+                            ? "h-auto w-9"
+                            : "h-6 w-6"
+                        }
+                      />
+                    ) : company.private ? (
+                      <Lock size={18} strokeWidth={1.6} aria-hidden="true" />
                     ) : (
                       <span className="font-mono text-[0.62rem] tracking-[0.08em]">
                         {company.initials}
@@ -53,7 +68,11 @@ export function Companies() {
 
                   <div className="flex items-center gap-2 sm:justify-end">
                     <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-muted/60">
-                      {company.href ? company.handle : "Disclosure private"}
+                      {company.href
+                        ? company.handle
+                        : company.private
+                          ? "Names withheld"
+                          : "Disclosure private"}
                     </span>
                     {company.href ? (
                       <ArrowUpRight

@@ -20,25 +20,33 @@ export function Projects() {
       lead="Work in progress, described honestly. These are active tracks rather than finished products."
     >
       <Reveal>
-        <article className="card card-beam relative overflow-hidden">
+        <article
+          className="card card-beam relative overflow-hidden"
+          aria-label={`${featured.title} — ${featured.subtitle}`}
+        >
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
           <div className="grid lg:grid-cols-[1.12fr_0.88fr]">
             <div className="p-7 md:p-10">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-muted/70">
-                  Project {featured.index}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-muted/70">
+                    Project {featured.index}
+                  </span>
+                  <span className="inline-flex items-center border border-accent/25 bg-accent/[0.06] px-2 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.14em] text-accent">
+                    Featured
+                  </span>
+                </div>
                 <span className="status-pill">
                   <span className="status-dot" aria-hidden="true" />
                   {featured.status}
                 </span>
               </div>
 
-              <h3 className="mt-7 font-display text-[clamp(1.75rem,3.2vw,2.4rem)] leading-none tracking-[-0.035em] text-ink">
+              <h3 className="mt-7 font-display text-[clamp(2rem,4vw,2.8rem)] leading-none tracking-[-0.035em] text-ink">
                 {featured.title}
               </h3>
-              <p className="mt-3 max-w-[34ch] font-mono text-[0.6rem] uppercase leading-[1.7] tracking-[0.14em] text-accent/80">
+              <p className="mt-3 max-w-[38ch] font-mono text-[0.6rem] uppercase leading-[1.7] tracking-[0.14em] text-accent/80">
                 {featured.subtitle}
               </p>
 

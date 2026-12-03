@@ -4,9 +4,11 @@ import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Companies } from "./components/Companies";
 import { Credentials } from "./components/Credentials";
+import { FindMe } from "./components/FindMe";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { Nav } from "./components/Nav";
+import { Programming } from "./components/Programming";
 import { Projects } from "./components/Projects";
 import { Research } from "./components/Research";
 import { SecurityPlatforms } from "./components/SecurityPlatforms";
@@ -46,9 +48,11 @@ export default function App() {
         <Research />
         <Projects />
         <Tools />
+        <Programming />
         <Credentials />
         <SecurityPlatforms />
         <Companies />
+        <FindMe />
         <Contact />
       </main>
 

@@ -7,7 +7,7 @@ const profile = [
   { label: "Studying", value: "Arab Open University — Egypt" },
   { label: "Programme", value: "Computer Science & Cybersecurity" },
   { label: "Focus", value: "Web application security" },
-  { label: "Bug bounty", value: "Since April 2025" },
+  { label: "Bug bounty", value: "Since August 2025" },
   { label: "Status", value: "Currently studying" },
 ];
 
@@ -33,7 +33,7 @@ export function About() {
               testing the assumptions its logic depends on.
             </p>
             <p>
-              My bug bounty work began in April 2025, and it changed how I learn. Instead of studying
+              My bug bounty work began in August 2025, and it changed how I learn. Instead of studying
               vulnerabilities in isolation, I work against live applications: reproducing a flow,
               manipulating a request, and then arguing — to myself and to the security team on the other
               side — whether the behaviour is actually a risk. That argument is where most of my

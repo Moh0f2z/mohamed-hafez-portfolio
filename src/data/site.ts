@@ -30,13 +30,13 @@ export const nav: NavItem[] = [
   { id: "research", label: "Research", index: "02" },
   { id: "projects", label: "Projects", index: "04" },
   { id: "tools", label: "Tools", index: "05" },
-  { id: "credentials", label: "Education", index: "06" },
-  { id: "contact", label: "Contact", index: "09" },
+  { id: "credentials", label: "Education", index: "07" },
+  { id: "contact", label: "Contact", index: "11" },
 ];
 
 export const heroMeta = [
   { label: "Location", value: "Cairo, Egypt" },
-  { label: "Bug bounty", value: "Since April 2025" },
+  { label: "Bug bounty", value: "Since August 2025" },
   { label: "Focus", value: "Web application security" },
 ];
 
@@ -126,7 +126,7 @@ export const projects: Project[] = [
   {
     index: "01",
     title: "HuntFlow",
-    subtitle: "AI-Assisted Structured Web Penetration Testing Agent",
+    subtitle: "AI-Assisted Web Penetration Testing Agent",
     description:
       "An AI-assisted security testing project designed to organize web application penetration testing workflows, support vulnerability investigation, and improve the efficiency of security assessments.",
     focus: [
@@ -167,15 +167,16 @@ export const projects: Project[] = [
   },
 ];
 
-export const toolGroups = [  {
+export const toolGroups = [
+  {
     title: "Web Security & Testing",
     icon: "shield",
     items: ["Burp Suite"],
   },
   {
-    title: "Operating Systems & Environments",
+    title: "Operating Systems",
     icon: "monitor",
-    items: ["Kali Linux", "Windows", "Android Testing Environment"],
+    items: ["Kali Linux", "Windows"],
   },
   {
     title: "Android Security",
@@ -186,6 +187,20 @@ export const toolGroups = [  {
     title: "Development & Automation",
     icon: "code",
     items: ["Python", "JavaScript", "Git", "GitHub"],
+  },
+];
+
+/** Programming and web technologies, kept separate from security tooling. */
+export const programmingGroups = [
+  {
+    title: "Programming",
+    note: "Languages",
+    items: ["Python", "JavaScript", "C#"],
+  },
+  {
+    title: "Web Technologies",
+    note: "Front-end",
+    items: ["HTML", "CSS", "Bootstrap", "Angular"],
   },
 ];
 
@@ -219,6 +234,8 @@ export type CompanyProgram = {
   description: string;
   href?: string;
   handle?: string;
+  logo?: "elastic" | "talentlms" | "hertz";
+  private?: boolean;
 };
 
 export const companies: CompanyProgram[] = [
@@ -231,6 +248,29 @@ export const companies: CompanyProgram[] = [
       "Security research across Elastic products, with vulnerabilities identified and reported privately to the Elastic security team.",
     href: "https://www.elastic.co/",
     handle: "elastic.co",
+    logo: "elastic",
+  },
+  {
+    key: "talentlms",
+    name: "TalentLMS",
+    initials: "TL",
+    status: "Security research",
+    description:
+      "Security research across TalentLMS products and learning-platform surfaces, with findings reported privately.",
+    href: "https://www.talentlms.com/",
+    handle: "talentlms.com",
+    logo: "talentlms",
+  },
+  {
+    key: "hertz",
+    name: "Hertz",
+    initials: "HZ",
+    status: "Security research",
+    description:
+      "Security research across Hertz digital products and customer-facing services, with findings reported privately.",
+    href: "https://www.hertz.com/",
+    handle: "hertz.com",
+    logo: "hertz",
   },
   {
     key: "roobet",
@@ -253,6 +293,15 @@ export const companies: CompanyProgram[] = [
     initials: "HS",
     status: "Accepted reports",
     description: "Security research and accepted vulnerability reports.",
+  },
+  {
+    key: "private",
+    name: "Private Programs",
+    initials: "PP",
+    status: "Private programs",
+    description:
+      "Security research conducted through private vulnerability disclosure and bug bounty programs.",
+    private: true,
   },
 ];
 

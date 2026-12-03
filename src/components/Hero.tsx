@@ -144,7 +144,7 @@ export function Hero() {
                   {[
                     ["Base", "Cairo, EG"],
                     ["Focus", "Web & API"],
-                    ["Since", "2025"],
+                    ["Research", "Since Aug 2025"],
                   ].map(([label, value], position) => (
                     <div
                       key={label}

@@ -2,16 +2,16 @@ import { site } from "../data/site";
 import { useCairoTime } from "../hooks/useUi";
 
 const nodes = [
-  { id: "auth", x: 122, y: 92, label: "AUTH" },
-  { id: "api", x: 452, y: 108, label: "API" },
-  { id: "input", x: 112, y: 312, label: "INPUT" },
-  { id: "logic", x: 448, y: 304, label: "LOGIC" },
+  { id: "scope", x: 122, y: 92, label: "SCOPE" },
+  { id: "map", x: 452, y: 108, label: "MAP" },
+  { id: "test", x: 112, y: 312, label: "TEST" },
+  { id: "report", x: 448, y: 304, label: "REPORT" },
   { id: "recon", x: 282, y: 44, label: "RECON" },
 ];
 
 const hub = { x: 282, y: 202 };
 
-/** A deliberately abstract attack-surface map — a research instrument, not a terminal. */
+/** A deliberately abstract security-research workflow — conceptual, not a tested target. */
 export function SurfaceGraph() {
   const time = useCairoTime();
 
@@ -19,11 +19,11 @@ export function SurfaceGraph() {
     <div className="relative">
       <div className="card overflow-hidden shadow-[0_40px_120px_-60px_rgba(0,229,160,0.35)]">
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
-          <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
+          <span className="flex items-center gap-2 whitespace-nowrap font-mono text-[0.52rem] uppercase tracking-[0.14em] text-muted sm:text-[0.6rem] sm:tracking-[0.18em]">
             <span className="h-1.5 w-1.5 rounded-full bg-accent/90 shadow-[0_0_8px_rgba(0,229,160,0.6)]" />
-            surface.map
+            security research workflow
           </span>
-          <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted/70">
+          <span className="whitespace-nowrap font-mono text-[0.52rem] uppercase tracking-[0.14em] text-muted/70 sm:text-[0.6rem] sm:tracking-[0.18em]">
             {site.location.split(",")[0]} · {time || "--:--"}
           </span>
         </div>
@@ -33,7 +33,7 @@ export function SurfaceGraph() {
             viewBox="0 0 560 400"
             className="block h-auto w-full"
             role="img"
-            aria-label="Abstract map of an application's attack surface: authentication, API, input handling, business logic and reconnaissance nodes connected to a central application node."
+            aria-label="Conceptual visualization of a security research workflow: reconnaissance, scoping, attack-surface mapping, testing and reporting around a central research node. It does not represent any specific application or tested target."
           >
             <defs>
               <linearGradient id="scan-gradient" x1="0" y1="0" x2="0" y2="1">
@@ -73,9 +73,9 @@ export function SurfaceGraph() {
                 />
               ))}
 
-              {/* traced request path */}
+              {/* traced workflow path */}
               <path
-                d={`M ${hub.x} ${hub.y} L ${nodes[0].x} ${nodes[0].y} L ${nodes[1].x} ${nodes[1].y}`}
+                d={`M ${hub.x} ${hub.y} L ${nodes[4].x} ${nodes[4].y} L ${nodes[0].x} ${nodes[0].y}`}
                 fill="none"
                 stroke="#00E5A0"
                 strokeOpacity="0.55"
@@ -104,11 +104,11 @@ export function SurfaceGraph() {
                 y={hub.y + 3}
                 textAnchor="middle"
                 fill="#F0F3F6"
-                fontSize="9"
-                letterSpacing="2.4"
+                fontSize="7.8"
+                letterSpacing="1.8"
                 fontFamily="ui-monospace, Menlo, Consolas, monospace"
               >
-                APP
+                RESEARCH
               </text>
 
               {nodes.map((node, index) => (
@@ -152,8 +152,8 @@ export function SurfaceGraph() {
         <div className="grid grid-cols-3 border-t border-line">
           {[
             ["01", "Recon"],
-            ["02", "Map"],
-            ["03", "Validate"],
+            ["02", "Test"],
+            ["03", "Report"],
           ].map(([index, label], position) => (
             <div
               key={label}
@@ -171,7 +171,7 @@ export function SurfaceGraph() {
       <div className="mt-3 flex items-center gap-2 px-1">
         <span className="h-px w-5 bg-line" aria-hidden="true" />
         <span className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-muted/80">
-          Scope: web applications
+          Conceptual workflow · not a tested target
         </span>
       </div>
     </div>

@@ -31,7 +31,7 @@ export function Tools() {
                     <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <span className="font-mono text-[0.55rem] tracking-[0.16em] text-muted/80">
-                    {String(group.items.length).padStart(2, "0")}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 

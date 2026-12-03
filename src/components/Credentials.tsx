@@ -7,7 +7,7 @@ export function Credentials() {
   return (
     <Section
       id="credentials"
-      index="06"
+      index="07"
       label="Education"
       title={
         <>

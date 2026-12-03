@@ -1,21 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
-import { onlineProfiles, researchPlatforms } from "../data/site";
-import {
-  GithubIcon,
-  HackerOneIcon,
-  LinkedinIcon,
-  MediumIcon,
-  ZerocopterIcon,
-} from "./BrandIcons";
+import { researchPlatforms } from "../data/site";
+import { HackerOneIcon, ZerocopterIcon } from "./BrandIcons";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
 const icons = {
   hackerone: HackerOneIcon,
   zerocopter: ZerocopterIcon,
-  medium: MediumIcon,
-  linkedin: LinkedinIcon,
-  github: GithubIcon,
 } as const;
 
 type Entry = (typeof researchPlatforms)[number];
@@ -107,10 +98,10 @@ export function SecurityPlatforms() {
   return (
     <Section
       id="platforms"
-      index="07"
+      index="08"
       label="Platforms"
       title="Security Research Platforms"
-      lead="Platforms where I report and discuss security research. This section lists platforms only — organizations whose products I have researched are listed separately under Companies & Programs."
+      lead="Platforms where I conduct and report security research. Organizations and programs whose products I have researched are listed separately under Companies & Programs."
     >
       <div className="space-y-10">
         <Reveal>
@@ -122,10 +113,6 @@ export function SecurityPlatforms() {
             } · ${officialLinks} official link${officialLinks === 1 ? "" : "s"}`}
             entries={researchPlatforms}
           />
-        </Reveal>
-
-        <Reveal delay={60}>
-          <Group label="Profiles & writing" note="Where the work is published" entries={onlineProfiles} />
         </Reveal>
       </div>
 
