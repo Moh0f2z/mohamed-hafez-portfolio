@@ -20,6 +20,8 @@ export const site = {
   headline: "I Find What Others Overlook.",
   summary:
     "I explore the security of modern applications through structured testing, vulnerability research, and practical security analysis.",
+  /** Served from /public/images — resolved against Vite's base path. */
+  profileImage: "images/profile.jpg",
   url: "",
 } as const;
 
@@ -29,7 +31,7 @@ export const nav: NavItem[] = [
   { id: "projects", label: "Projects", index: "04" },
   { id: "tools", label: "Tools", index: "05" },
   { id: "credentials", label: "Education", index: "06" },
-  { id: "contact", label: "Contact", index: "08" },
+  { id: "contact", label: "Contact", index: "09" },
 ];
 
 export const heroMeta = [
@@ -80,27 +82,12 @@ export const researchPillars = [
   },
 ];
 
-/** Programme acknowledgements, kept deliberately understated. */
+/** Platform-level recognition, kept deliberately understated. */
 export const recognition = [
   {
     program: "HackerOne",
-    note: "Hall of Fame recognition for accepted reports.",
+    note: "recognition for accepted reports, kept deliberately understated.",
     badge: "Hall of Fame",
-  },
-  {
-    program: "Roobet",
-    note: "Hall of Fame recognition for a 2FA-related finding.",
-    badge: "Hall of Fame",
-  },
-  {
-    program: "Zoho",
-    note: "Accepted security reports.",
-    badge: "Accepted reports",
-  },
-  {
-    program: "Hubstaff",
-    note: "Security research and accepted reports.",
-    badge: "Accepted reports",
   },
 ];
 
@@ -213,15 +200,6 @@ export const researchPlatforms = [
     href: "https://hackerone.com/mofex?type=user",
   },
   {
-    key: "elastic",
-    name: "Elastic",
-    kind: "Official program",
-    official: true,
-    handle: "hackerone.com/elastic",
-    description: "Elastic's official bug bounty program page — scope, policy, and disclosure guidelines.",
-    href: "https://hackerone.com/elastic",
-  },
-  {
     key: "zerocopter",
     name: "Zerocopter",
     kind: "Official platform",
@@ -229,6 +207,52 @@ export const researchPlatforms = [
     handle: "zerocopter.com",
     description: "Official Zerocopter platform for coordinated vulnerability disclosure and bug bounty.",
     href: "https://www.zerocopter.com/",
+  },
+];
+
+/** Organizations whose products and programs have been researched. */
+export type CompanyProgram = {
+  key: string;
+  name: string;
+  initials: string;
+  status: string;
+  description: string;
+  href?: string;
+  handle?: string;
+};
+
+export const companies: CompanyProgram[] = [
+  {
+    key: "elastic",
+    name: "Elastic",
+    initials: "EL",
+    status: "Coordinated disclosure",
+    description:
+      "Security research across Elastic products, with vulnerabilities identified and reported privately to the Elastic security team.",
+    href: "https://www.elastic.co/",
+    handle: "elastic.co",
+  },
+  {
+    key: "roobet",
+    name: "Roobet",
+    initials: "RB",
+    status: "Hall of Fame",
+    description:
+      "Security research that surfaced a 2FA-related finding, recognised by the program.",
+  },
+  {
+    key: "zoho",
+    name: "Zoho",
+    initials: "ZH",
+    status: "Accepted reports",
+    description: "Security testing of Zoho products with accepted vulnerability reports.",
+  },
+  {
+    key: "hubstaff",
+    name: "Hubstaff",
+    initials: "HS",
+    status: "Accepted reports",
+    description: "Security research and accepted vulnerability reports.",
   },
 ];
 

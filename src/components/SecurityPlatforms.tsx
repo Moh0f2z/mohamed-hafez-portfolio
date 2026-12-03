@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { onlineProfiles, researchPlatforms } from "../data/site";
 import {
-  ElasticIcon,
   GithubIcon,
   HackerOneIcon,
   LinkedinIcon,
@@ -13,7 +12,6 @@ import { Section } from "./Section";
 
 const icons = {
   hackerone: HackerOneIcon,
-  elastic: ElasticIcon,
   zerocopter: ZerocopterIcon,
   medium: MediumIcon,
   linkedin: LinkedinIcon,
@@ -75,10 +73,12 @@ function Group({
   label,
   note,
   entries,
+  columns = 3,
 }: {
   label: string;
   note: string;
   entries: Entry[];
+  columns?: 2 | 3;
 }) {
   return (
     <div>
@@ -87,7 +87,9 @@ function Group({
         <span className="font-mono text-[0.54rem] uppercase tracking-[0.14em] text-muted/70">{note}</span>
       </div>
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={`mt-5 grid gap-5 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
+      >
         {entries.map((entry, index) => (
           <Reveal key={entry.key} delay={index * 70} className="h-full">
             <PlatformCard entry={entry} />
@@ -99,21 +101,25 @@ function Group({
 }
 
 export function SecurityPlatforms() {
+  const researcherProfiles = researchPlatforms.filter((entry) => !entry.official).length;
+  const officialLinks = researchPlatforms.filter((entry) => entry.official).length;
+
   return (
     <Section
       id="platforms"
       index="07"
       label="Platforms"
       title="Security Research Platforms"
-      lead="Where research is reported and discussed. Researcher profiles and official program pages are labelled separately — an official link is a reference, not a claim of participation."
+      lead="Platforms where I report and discuss security research. This section lists platforms only — organizations whose products I have researched are listed separately under Companies & Programs."
     >
       <div className="space-y-10">
         <Reveal>
           <Group
+            columns={2}
             label="Research platforms"
-            note={`${researchPlatforms.filter((entry) => !entry.official).length} researcher profile · ${
-              researchPlatforms.filter((entry) => entry.official).length
-            } official links`}
+            note={`${researcherProfiles} researcher profile${
+              researcherProfiles === 1 ? "" : "s"
+            } · ${officialLinks} official link${officialLinks === 1 ? "" : "s"}`}
             entries={researchPlatforms}
           />
         </Reveal>
@@ -126,12 +132,16 @@ export function SecurityPlatforms() {
       <Reveal delay={100}>
         <div className="mt-8 flex flex-col gap-3 border border-line/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[62ch] text-[0.76rem] leading-relaxed text-muted">
-            Only the HackerOne entry is a verified researcher profile. Elastic and Zerocopter link to
-            official program and platform pages; no participation or results are implied.
+            Only the HackerOne entry is a verified researcher profile. Zerocopter links to the official
+            platform page; no participation or results are implied.
           </p>
-          <span className="shrink-0 font-mono text-[0.54rem] uppercase tracking-[0.14em] text-muted/70">
-            Links verified
-          </span>
+          <a
+            href="#programs"
+            className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.56rem] uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-80"
+          >
+            Companies &amp; programs
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
         </div>
       </Reveal>
     </Section>

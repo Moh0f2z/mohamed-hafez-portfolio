@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { nav } from "./data/site";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
+import { Companies } from "./components/Companies";
 import { Credentials } from "./components/Credentials";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
@@ -47,6 +48,7 @@ export default function App() {
         <Tools />
         <Credentials />
         <SecurityPlatforms />
+        <Companies />
         <Contact />
       </main>
 

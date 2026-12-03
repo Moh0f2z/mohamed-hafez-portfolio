@@ -1,9 +1,11 @@
-import { Award, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Award, ShieldCheck } from "lucide-react";
 import { recognition, researchPillars } from "../data/site";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
 export function SecurityResearch() {
+  const recognitionItem = recognition[0];
+
   return (
     <Section
       id="research"
@@ -34,34 +36,23 @@ export function SecurityResearch() {
       </div>
 
       <Reveal delay={60}>
-        <div className="mt-6 border border-line bg-panel/20">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/80 px-5 py-3">
-            <span className="mono-label text-ink/60">Selected recognition</span>
-            <span className="hidden font-mono text-[0.55rem] uppercase tracking-[0.16em] text-muted/70 sm:inline">
-              Responsible disclosure
-            </span>
+        <div className="mt-6 flex flex-col gap-3 border border-line bg-panel/20 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <Award size={15} className="mt-0.5 shrink-0 text-accent/80" aria-hidden="true" />
+            <p className="max-w-[62ch] text-[0.8rem] leading-relaxed text-muted">
+              <span className="text-ink/90">
+                {recognitionItem.program} {recognitionItem.badge}
+              </span>{" "}
+              — {recognitionItem.note}
+            </p>
           </div>
-
-          <ul className="grid gap-px bg-line/80 sm:grid-cols-2 lg:grid-cols-4">
-            {recognition.map((item) => (
-              <li key={item.program} className="bg-bg/95">
-                <div className="flex h-full flex-col px-5 py-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-[0.95rem] font-medium text-ink">{item.program}</h3>
-                    {item.badge === "Hall of Fame" ? (
-                      <Award size={14} className="mt-0.5 shrink-0 text-accent/80" aria-hidden="true" />
-                    ) : (
-                      <Check size={14} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-                    )}
-                  </div>
-                  <p className="mt-3 text-[0.78rem] leading-relaxed text-muted">{item.note}</p>
-                  <p className="mt-auto pt-4 font-mono text-[0.53rem] uppercase tracking-[0.16em] text-muted/80">
-                    {item.badge}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <a
+            href="#programs"
+            className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-80"
+          >
+            Companies &amp; programs
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
         </div>
       </Reveal>
 

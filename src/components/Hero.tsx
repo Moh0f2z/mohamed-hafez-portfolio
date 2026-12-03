@@ -83,7 +83,88 @@ export function Hero() {
           </div>
 
           <Reveal delay={180} className="lg:pl-2">
-            <SurfaceGraph />
+            <div className="space-y-5 sm:space-y-6">
+              <figure className="card overflow-hidden">
+                <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                  <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent/90 shadow-[0_0_8px_rgba(0,229,160,0.6)]" />
+                    research.profile
+                  </span>
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted/70">
+                    {site.shortName}
+                  </span>
+                </div>
+
+                <div className="dot-grid relative bg-panel/30 px-5 py-6 sm:px-6">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-8 top-1/2 h-36 w-36 -translate-y-1/2 rounded-full bg-accent/[0.07] blur-2xl"
+                  />
+                  <div className="relative flex items-center gap-5 sm:gap-6">
+                    <div className="relative shrink-0">
+                      <div
+                        aria-hidden="true"
+                        className="absolute -inset-[7px] rounded-full border border-accent/15"
+                      />
+                      <div className="rounded-full bg-gradient-to-b from-accent/70 via-accent/20 to-line p-[2px]">
+                        <img
+                          src={`${import.meta.env.BASE_URL}${site.profileImage}`}
+                          alt="Portrait of Mohamed Hafez"
+                          width={720}
+                          height={960}
+                          fetchPriority="high"
+                          decoding="async"
+                          className="h-[112px] w-[112px] rounded-full border border-bg bg-panel object-cover object-[50%_8%] sm:h-[132px] sm:w-[132px]"
+                        />
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1 right-1 h-2.5 w-2.5 rounded-full border-2 border-bg bg-accent"
+                      />
+                    </div>
+
+                    <figcaption className="min-w-0">
+                      <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-accent/80">
+                        Researcher
+                      </span>
+                      <p className="mt-2.5 font-display text-[clamp(1.15rem,2vw,1.4rem)] leading-none tracking-[-0.02em] text-ink">
+                        {site.shortName}
+                      </p>
+                      <p className="mt-2 font-mono text-[0.56rem] uppercase leading-relaxed tracking-[0.14em] text-muted/80">
+                        {site.role}
+                      </p>
+                      <p className="mt-3 text-[0.76rem] leading-relaxed text-muted">
+                        {site.location} · Web application security
+                      </p>
+                    </figcaption>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 border-t border-line">
+                  {[
+                    ["Base", "Cairo, EG"],
+                    ["Focus", "Web & API"],
+                    ["Since", "2025"],
+                  ].map(([label, value], position) => (
+                    <div
+                      key={label}
+                      className={`flex flex-col items-center gap-1.5 px-2 py-3 ${
+                        position < 2 ? "border-r border-line" : ""
+                      }`}
+                    >
+                      <span className="font-mono text-[0.5rem] uppercase tracking-[0.18em] text-muted/60">
+                        {label}
+                      </span>
+                      <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-ink/80">
+                        {value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </figure>
+
+              <SurfaceGraph />
+            </div>
           </Reveal>
         </div>
       </div>
