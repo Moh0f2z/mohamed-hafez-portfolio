@@ -1,4 +1,6 @@
-export type NavItem = { id: string; label: string; index: string };
+import { methodologyHref } from "../lib/paths";
+
+export type NavItem = { id: string; label: string; index: string; href?: string };
 
 export const site = {
   name: "Mohamed Ahmed Hafez",
@@ -28,6 +30,7 @@ export const site = {
 export const nav: NavItem[] = [
   { id: "about", label: "About", index: "01" },
   { id: "research", label: "Research", index: "02" },
+  { id: "methodology", label: "Methodology", index: "03", href: methodologyHref },
   { id: "projects", label: "Projects", index: "04" },
   { id: "tools", label: "Tools", index: "05" },
   { id: "credentials", label: "Education", index: "07" },

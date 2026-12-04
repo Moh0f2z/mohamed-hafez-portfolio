@@ -4,6 +4,8 @@ Personal portfolio for Mohamed Hafez, cybersecurity researcher and bug bounty hu
 
 **Live:** https://moh0f2z.github.io/mohamed-hafez-portfolio/
 
+**Recon Methodology:** https://moh0f2z.github.io/mohamed-hafez-portfolio/recon-methodology/
+
 ## Stack
 
 - React 19 + TypeScript

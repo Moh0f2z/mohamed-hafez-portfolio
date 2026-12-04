@@ -8,5 +8,11 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     target: "es2022",
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        methodology: "recon-methodology/index.html",
+      },
+    },
   },
 });

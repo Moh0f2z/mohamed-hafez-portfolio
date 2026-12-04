@@ -2,16 +2,26 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Monogram } from "./Monogram";
 import { nav, site } from "../data/site";
+import { homeHref } from "../lib/paths";
 import { useScrollProgress, useScrolled } from "../hooks/useUi";
 
 const ids = nav.map((item) => item.id);
 
-type NavProps = { active: string };
+type NavContext = "home" | "methodology";
+type NavProps = { active: string; context?: NavContext };
 
-export function Nav({ active }: NavProps) {
+function navHref(id: string, href: string | undefined, context: NavContext) {
+  if (href) return href;
+  return context === "home" ? `#${id}` : `${homeHref}#${id}`;
+}
+
+export function Nav({ active, context = "home" }: NavProps) {
   const scrolled = useScrolled();
   const progress = useScrollProgress();
   const [open, setOpen] = useState(false);
+  const homeLink = context === "home" ? "#top" : homeHref;
+  const contactLink = context === "home" ? "#contact" : `${homeHref}#contact`;
+  const activeIsPage = context === "methodology" && active === "methodology";
 
   useEffect(() => {
     if (!open) return;
@@ -46,9 +56,9 @@ export function Nav({ active }: NavProps) {
 
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <a
-          href="#top"
+          href={homeLink}
           className="group flex items-center gap-3"
-          aria-label={`${site.shortName} — back to top`}
+          aria-label={context === "home" ? `${site.shortName} — back to top` : `${site.shortName} — home`}
           onClick={() => setOpen(false)}
         >
           <Monogram size={34} className="transition-transform duration-500 ease-out group-hover:rotate-[-3deg]" />
@@ -66,10 +76,12 @@ export function Nav({ active }: NavProps) {
           {nav.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={navHref(item.id, item.href, context)}
               className="link-underline font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
               data-active={active === item.id}
-              aria-current={active === item.id ? "true" : undefined}
+              aria-current={
+                active === item.id ? (activeIsPage && item.id === "methodology" ? "page" : "true") : undefined
+              }
             >
               {item.label}
             </a>
@@ -78,7 +90,7 @@ export function Nav({ active }: NavProps) {
 
         <div className="hidden items-center gap-2 lg:flex">
           <a
-            href="#contact"
+            href={contactLink}
             className="group inline-flex h-9 items-center gap-1.5 border border-line px-3.5 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent/40 hover:text-accent"
           >
             Get in touch
@@ -111,10 +123,11 @@ export function Nav({ active }: NavProps) {
                 .map((item, index) => (
                   <li key={item.id} className="border-b border-line/70">
                     <a
-                      href={`#${item.id}`}
+                      href={navHref(item.id, item.href, context)}
                       onClick={() => setOpen(false)}
                       className="flex items-baseline justify-between py-5"
                       style={{ animation: `menu-item .4s ${index * 45}ms both` }}
+                      aria-current={activeIsPage && item.id === "methodology" ? "page" : undefined}
                     >
                       <span className="font-display text-[1.6rem] tracking-[-0.02em] text-ink">
                         {item.label}

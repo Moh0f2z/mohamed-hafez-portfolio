@@ -1,15 +1,31 @@
 import { ArrowUp } from "lucide-react";
 import { GithubIcon, LinkedinIcon, MediumIcon } from "./BrandIcons";
 import { nav, site } from "../data/site";
+import { homeHref } from "../lib/paths";
 import { Monogram } from "./Monogram";
 
-export function Footer() {
+type FooterContext = "home" | "methodology";
+
+type FooterProps = { context?: FooterContext };
+
+function footerHref(id: string, href: string | undefined, context: FooterContext) {
+  if (href) return href;
+  return context === "home" ? `#${id}` : `${homeHref}#${id}`;
+}
+
+export function Footer({ context = "home" }: FooterProps) {
+  const homeLink = context === "home" ? "#top" : homeHref;
+
   return (
     <footer className="border-t border-line bg-bg">
       <div className="container-page py-12 md:py-14">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <a href="#top" className="flex items-center gap-3">
+            <a
+              href={homeLink}
+              className="flex items-center gap-3"
+              aria-label={context === "home" ? `${site.shortName} — back to top` : `${site.shortName} — home`}
+            >
               <Monogram size={36} />
               <span className="flex flex-col gap-1.5 leading-none">
                 <span className="font-display text-[0.8rem] uppercase tracking-[0.16em] text-ink">
@@ -31,8 +47,9 @@ export function Footer() {
               {nav.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={footerHref(item.id, item.href, context)}
                     className="text-[0.8rem] text-muted transition-colors duration-200 hover:text-accent"
+                    aria-current={context === "methodology" && item.id === "methodology" ? "page" : undefined}
                   >
                     {item.label}
                   </a>
